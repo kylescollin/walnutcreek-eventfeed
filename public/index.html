@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Walnut Creek Events</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🌰 Walnut Creek Events</h1>
+            <p class="subtitle">Discover concerts, performances, family events & more in the Walnut Creek area</p>
+        </header>
+
+        <div class="controls">
+            <div class="search-container">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search events, venues, or keywords..."
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="filter-container">
+                <label for="categoryFilter">Category:</label>
+                <select id="categoryFilter">
+                    <option value="all">All Events</option>
+                    <option value="concerts">Concerts</option>
+                    <option value="performances">Performances</option>
+                    <option value="family">Family Events</option>
+                    <option value="markets">Markets & Festivals</option>
+                    <option value="sports">Sports</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+
+            <button id="refreshBtn" class="refresh-btn" title="Refresh events">
+                <span class="refresh-icon">↻</span> Refresh
+            </button>
+        </div>
+
+        <div class="info-bar">
+            <div id="eventCount" class="event-count">Loading events...</div>
+            <div id="lastUpdate" class="last-update"></div>
+        </div>
+
+        <div id="loadingSpinner" class="loading">
+            <div class="spinner"></div>
+            <p>Loading events...</p>
+        </div>
+
+        <div id="eventsGrid" class="events-grid">
+            <!-- Events will be dynamically inserted here -->
+        </div>
+
+        <div id="noEvents" class="no-events" style="display: none;">
+            <p>No events found matching your criteria.</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Event data aggregated from multiple sources | Last updated: <span id="footerUpdate"></span></p>
+        <p class="footer-note">Check event websites for the most up-to-date information</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
